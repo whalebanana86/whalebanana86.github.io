@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>whalebanana86 · 백엔드 개발자 포트폴리오</title>
-<meta name="description" content="백엔드 개발자 whalebanana86의 포트폴리오. Spring Boot와 NestJS로 만든 IoT 기기 메시징, 실시간 재고, 로그 파이프라인, 서버리스 LLM 웹 서비스, AI를 활용해 만든 데스크톱 · 모바일 앱을 커밋 그래프로 정리했습니다.">
+<meta name="description" content="백엔드 개발자 whalebanana86의 포트폴리오. Spring Boot와 NestJS로 만든 IoT 기기 메시징, 실시간 재고, 로그 파이프라인, 서버리스 예측 게임과 LLM 웹 서비스, AI를 활용해 만든 데스크톱 · 모바일 앱을 커밋 그래프로 정리했습니다.">
 <meta property="og:title" content="whalebanana86 · 백엔드 개발자 포트폴리오">
-<meta property="og:description" content="Spring Boot·NestJS 백엔드가 주력입니다. IoT 메시징, 실시간 재고, 로그 파이프라인, LLM 웹 서비스, 그리고 AI를 활용해 만든 앱.">
+<meta property="og:description" content="Spring Boot·NestJS 백엔드가 주력입니다. IoT 메시징, 실시간 재고, 로그 파이프라인, 예측 게임과 LLM 웹 서비스, 그리고 AI를 활용해 만든 앱.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0d0e10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%230d0e10' stroke='%23f0a93b' stroke-width='3'/%3E%3C/svg%3E">
@@ -262,13 +262,13 @@
     <div>
       <p class="prompt">$ <b>git log --graph --all --author=whalebanana86</b></p>
       <h1>흩어진 일을<br>보이게 만드는<br>백엔드 개발자<em>.</em></h1>
-      <p class="lede"><strong>주력은 백엔드입니다.</strong> Spring Boot와 NestJS로 IoT 기기 메시징, 실시간 재고, 로그 파이프라인을 설계하고 구현했고, LLM API를 쓰는 웹 서비스 두 개를 서버리스로 운영합니다. 데스크톱 앱 다섯 개와 모바일 앱 두 개는 AI를 활용해 만들었습니다.</p>
+      <p class="lede"><strong>주력은 백엔드입니다.</strong> Spring Boot와 NestJS로 IoT 기기 메시징, 실시간 재고, 로그 파이프라인을 설계하고 구현했고, 가상 포인트 예측 게임과 LLM API를 쓰는 웹 서비스 두 개를 서버리스로 운영합니다. 데스크톱 앱 다섯 개와 모바일 앱 두 개는 AI를 활용해 만들었습니다.</p>
     </div>
     <aside class="shortlog" aria-label="요약">
       <div>
         <h2>branches</h2>
         <div class="branches">
-          <i style="background:var(--backend)"></i><span>backend</span><span class="role">주력</span><span class="n">7</span>
+          <i style="background:var(--backend)"></i><span>backend</span><span class="role">주력</span><span class="n">8</span>
           <i style="background:var(--workflow)"></i><span>ai-workflow</span><span class="role">실무에 AI 적용</span><span class="n">4</span>
           <i style="background:var(--apps)"></i><span>apps</span><span class="role">AI를 활용해 제작</span><span class="n">7</span>
         </div>
@@ -282,7 +282,7 @@
           <dt>orm</dt><dd>QueryDSL · TypeORM · Prisma</dd>
         </dl>
       </div>
-      <div class="range"><span>2026-04-16</span><span>→</span><span>2026-11-23</span></div>
+      <div class="range"><span>2026-04-16</span><span>→</span><span>2026-12-09</span></div>
     </aside>
   </section>
 
@@ -308,7 +308,7 @@ const S = "assets/shots/";
 
 const BRANCHES = {
   backend: { name: "backend", title: "주력 · 백엔드",
-    desc: "운영 중인 LLM 웹 서비스 두 개, IoT 기기 메시징과 실시간 재고, 시스템 설계 실습, 로그·검색 파이프라인입니다. Spring Boot, NestJS, 서버리스(Cloudflare)로 만들었습니다." },
+    desc: "운영 중인 예측 게임과 LLM 웹 서비스 두 개, IoT 기기 메시징과 실시간 재고, 시스템 설계 실습, 로그·검색 파이프라인입니다. Spring Boot, NestJS, 서버리스(Cloudflare)로 만들었습니다." },
   workflow: { name: "ai-workflow", title: "실무에 AI를 붙이는 방식",
     desc: "AI에게 맡기되 근거 없이 믿지 않기 위한 규칙과 도구입니다. 검증 서브에이전트는 운영 중인 NestJS API에 적용했습니다." },
   apps: { name: "apps", title: "AI를 활용해 만든 앱",
@@ -318,7 +318,30 @@ const BRANCHES = {
 // Grouped by branch (backend first), newest first inside each branch.
 const COMMITS = [
   /* ---------------- backend ---------------- */
-  { lane: "backend", open: true, head: true, date: "2026-11-12", title: "두둥실랩", repo: "ai-idea", kind: "live",
+  { lane: "backend", open: true, head: true, date: "2026-12-09", title: "왠지 · 예측 게임", repo: "waenji", kind: "live",
+    live: "https://waenji.plentia.dev", private: true,
+    img: "waenji.png", alt: "왠지 첫 화면: '원/달러 환율 1,320원 이상?' 질문에 YES · NO 버튼과 최근 공식 값 그래프, 아래에 오늘 마감되는 질문 카드들",
+    caption: "실제 사이트 첫 화면 · 공식 데이터로 판정되는 질문",
+    summary: "환율 · 날씨 · 박스오피스 같은 공개 데이터의 결과를 가상 포인트로 맞히는 예측 게임",
+    minus: "동시 거래나 중복 클릭 하나로 잔액이 틀어진다",
+    plus: "거래는 DB 함수 하나에서, 합이 0인 원장으로 한 번에 처리",
+    points: [
+      ["원장", "모든 포인트 이동을 합 0 원장에 추가만, 매일 대사"],
+      ["동시성", "AMM 버전 확인 + 행 락, 중복 요청은 Idempotency-Key"],
+      ["판정", "규칙을 정규화 · 해시해 시장을 연 뒤엔 수정 불가"],
+      ["정산", "1분 Cron이 공공 데이터 10여 곳으로 자동 판정"],
+    ],
+    body: "포인트는 현금 가치가 없고 충전 · 환전 · 경품이 없습니다. 화면은 AI를 활용해 만들었습니다.",
+    facts: [["stack", "TypeScript · Hono · Cloudflare Workers"], ["db", "Supabase Postgres (서울)"], ["price", "LMSR 자동 시장조성자"], ["test", "Vitest 370여 개 · Playwright E2E"]],
+    flow: { title: "거래 한 건의 경로", steps: [
+      "Idempotency-Key를 붙여 거래 요청",
+      "시장 · AMM 상태 · 포지션 조회 (DB 왕복 1)",
+      "Worker가 LMSR 견적과 슬리피지 검증",
+      "DB 함수가 락을 잡고 원장 · 잔액 · 가격 기록 (왕복 2)",
+      "AMM 버전이 바뀌었으면 최대 2회 재시도, 아니면 409",
+      "커밋 후 Realtime으로 새 가격 전송",
+    ] } },
+  { lane: "backend", open: true, date: "2026-11-12", title: "두둥실랩", repo: "ai-idea", kind: "live",
     live: "https://ai-idea-1qs.pages.dev", private: true,
     summary: "주제 하나를 여러 분야 전문가의 관점으로 펼쳐 주는 브레인스토밍 사이트",
     minus: "AI에게 아이디어를 물으면 늘 뻔한 일반론이 나온다",
