@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그 수집 · 집계 파이프라인 · whalebanana86</title>
+<meta name="description" content="서비스 로그를 Kafka로 모아 분 단위로 집계하고 Elasticsearch에서 찾는 실험. 원시 로그 저장과 지표 집계를 나눠 오류가 많은 서비스를 빨리 찾게 했습니다.">
+<link rel="canonical" href="https://whalebanana86.github.io/projects/log-system/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="로그 수집 · 집계 파이프라인 · whalebanana86">
+<meta property="og:description" content="서비스 로그를 Kafka로 모아 분 단위로 집계하고 Elasticsearch에서 찾는 실험. 원시 로그 저장과 지표 집계를 나눠 오류가 많은 서비스를 빨리 찾게 했습니다.">
+<meta property="og:url" content="https://whalebanana86.github.io/projects/log-system/">
+<meta property="og:image" content="https://whalebanana86.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0e10">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%230d0e10' stroke='%23f0a93b' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/diagram.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="bar"><div class="wrap"><a class="who" href="../../">whalebanana86</a><nav aria-label="주 메뉴"><ul><li><a href="../../#featured">대표 프로젝트</a></li><li><a href="../../#decisions">기술적 결정</a></li><li><a href="../../#ai">AI 엔지니어링</a></li><li><a href="../../projects/">전체 19개</a></li></ul></nav></div></header>
+<main id="main" class="wrap">
+<article class="page c-labs"><p class="crumb"><a href="../../projects/?c=labs">기술 연구</a> · 기술 실험</p><h1>로그 수집 · 집계 파이프라인</h1><p class="solved">원시 로그 저장과 지표 집계를 나눠 오류가 많은 서비스를 빨리 찾게 했습니다.</p><p class="sum">서비스 로그를 Kafka로 모아 분 단위로 집계하고 Elasticsearch에서 찾는 실험</p><div class="cols"><div class="doc"><section id="question"><h2>질문</h2><p>저장이 느려져도 수집이 멈추지 않으면서, 서비스별 오류율을 바로 볼 수 있는가?</p></section><section id="setup"><h2>환경과 방법</h2><dl class="kv"><dt>환경</dt><dd>Docker Compose로 Kafka, Elasticsearch, Kibana 실행</dd><dt>방법</dt><dd>수집 API는 Kafka에 넣기만 하고, 저장과 1분 단위 집계는 각자 같은 토픽을 읽습니다.</dd></dl></section><section id="findings"><h2>알게 된 것</h2><ul class="bul"><li>추적 ID처럼 값이 계속 달라지는 항목을 집계 기준에서 빼야 토픽과 인덱스가 폭증하지 않습니다.</li><li>집계 창에 유예 시간이 없어 늦게 온 로그는 지표에서 빠집니다.</li><li>형식이 깨진 로그 하나가 집계 흐름을 멈출 수 있습니다. 따로 빼내는 처리가 필요합니다.</li></ul></section><section id="use"><h2>실무에 쓴다면</h2><p>수집과 저장을 나누는 구조는 쓸 수 있습니다. 늦은 로그와 깨진 로그 처리를 먼저 보완해야 합니다.</p></section><section id="limits"><h2>남은 한계</h2><ul class="bul"><li>처리량을 측정하지 않았습니다. 대용량 환경에서 검증된 시스템이 아닙니다.</li></ul></section><nav class="pn" aria-label="다른 프로젝트"><span>이전: <a href="../system-design-labs/">System Design Labs</a></span><span>다음: <a href="../ai-rag/">문서 기반 AI 검색 (RAG)</a></span></nav></div><aside class="side" aria-label="프로젝트 정보"><dl class="facts"><dt>기술</dt><dd>Java 21, Spring Boot, Kafka Streams, Elasticsearch</dd><dt>근거</dt><dd>공개 소스의 집계 코드를 읽고 한계를 정리했습니다.</dd></dl><div class="links" style="margin:0"><a href="https://github.com/whalebanana86/log-system">GitHub</a></div><nav class="toc" aria-label="이 페이지 목차"><a href="#question">질문</a><a href="#setup">환경과 방법</a><a href="#findings">알게 된 것</a><a href="#use">실무에 쓴다면</a><a href="#limits">남은 한계</a></nav></aside></div></article>
+</main>
+<footer><div class="wrap">whalebanana86 · 프로젝트마다 근거 수준과 남은 한계를 함께 적었습니다.</div></footer>
+<script type="module" src="../../js/site.js"></script>
+</body>
+</html>

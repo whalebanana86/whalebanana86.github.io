@@ -1,0 +1,13 @@
+/* scripts/diagram.mjs에서 생성 */
+.dg text{font-family:"IBM Plex Sans KR",system-ui,"Apple SD Gothic Neo",sans-serif;font-size:13px;fill:var(--d-text2)}
+.dg .b{fill:var(--d-box);stroke:var(--d-line)}
+.dg .t{font-weight:600;fill:var(--d-text)}
+.dg .s{font-size:11.5px;fill:var(--d-muted)}
+.dg .life{stroke:var(--d-line);stroke-dasharray:3 4}
+.dg .e{stroke:var(--d-edge);fill:none;stroke-width:1.5}
+.dg .ah{fill:var(--d-edge)}
+.dg .ok .e,.dg .ok.b{stroke:var(--d-ok)}.dg .ok .ah{fill:var(--d-ok)}.dg .ok text{fill:var(--d-ok)}
+.dg .bad .e,.dg .bad.b{stroke:var(--d-bad)}.dg .bad .ah{fill:var(--d-bad)}.dg .bad text{fill:var(--d-bad)}
+.dg .key .e,.dg .key.b{stroke:var(--d-key)}.dg .key .ah{fill:var(--d-key)}.dg .key text{fill:var(--d-key)}
+.dg .dash{stroke-dasharray:5 4}
+.dg .n{fill:var(--d-note);stroke:var(--d-line)}

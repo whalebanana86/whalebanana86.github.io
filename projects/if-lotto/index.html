@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만약 (IF LOTTO) · whalebanana86</title>
+<meta name="description" content="지난 회차의 실제 당첨금으로 가상 쇼핑과 10년 살림을 계산해 보는 Android 앱. 쇼핑과 버킷리스트의 지출을 원장 하나에 모아 같은 돈을 두 번 빼지 않습니다.">
+<link rel="canonical" href="https://whalebanana86.github.io/projects/if-lotto/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="만약 (IF LOTTO) · whalebanana86">
+<meta property="og:description" content="지난 회차의 실제 당첨금으로 가상 쇼핑과 10년 살림을 계산해 보는 Android 앱. 쇼핑과 버킷리스트의 지출을 원장 하나에 모아 같은 돈을 두 번 빼지 않습니다.">
+<meta property="og:url" content="https://whalebanana86.github.io/projects/if-lotto/">
+<meta property="og:image" content="https://whalebanana86.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0e10">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%230d0e10' stroke='%23f0a93b' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/diagram.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="bar"><div class="wrap"><a class="who" href="../../">whalebanana86</a><nav aria-label="주 메뉴"><ul><li><a href="../../#featured">대표 프로젝트</a></li><li><a href="../../#decisions">기술적 결정</a></li><li><a href="../../#ai">AI 엔지니어링</a></li><li><a href="../../projects/">전체 19개</a></li></ul></nav></div></header>
+<main id="main" class="wrap">
+<article class="page c-products"><p class="crumb"><a href="../../projects/?c=products">제품 · 오픈소스</a> · 개인 앱</p><h1>만약 (IF LOTTO)</h1><p class="solved">쇼핑과 버킷리스트의 지출을 원장 하나에 모아 같은 돈을 두 번 빼지 않습니다.</p><p class="sum">지난 회차의 실제 당첨금으로 가상 쇼핑과 10년 살림을 계산해 보는 Android 앱</p><div class="cols"><div class="doc"><section id="screen"><h2>화면</h2><figure class="shot"><img src="../../assets/img/lotto.webp" width="1400" height="771" alt="당첨번호, 가상 쇼핑, 10년 후 순자산 화면 세 장" decoding="async"><figcaption>테스트가 찍은 앱 화면</figcaption></figure></section><section id="implementation"><h2>구현</h2><dl class="kv"><dt>계산</dt><dd>재무 계산은 한 모듈에서만 하고, 같은 입력에는 항상 같은 결과가 나옵니다.</dd><dt>데이터</dt><dd>서버에서 최신 회차를 받지 못하면 앱에 넣어 둔 확인된 데이터를 씁니다.</dd><dt>권한</dt><dd>Google 코드 스캐너를 써서 카메라 권한 없이 QR을 읽습니다.</dd></dl></section><section id="validation"><h2>검증</h2><dl class="kv"><dt>테스트 검증</dt><dd>핵심 규칙 30곳을 일부러 깨뜨려 테스트가 잡는지 확인하는 스크립트가 있습니다.</dd></dl></section><section id="limits"><h2>남은 한계</h2><ul class="bul"><li>복권 판매나 결제 기능이 없는 비공식 시뮬레이션입니다.</li><li>당첨 정보는 공식 공개 API가 없어 조회가 막힐 수 있습니다.</li></ul></section><section id="ai"><h2>사람과 AI의 역할</h2><div class="split"><div><h3>사람</h3><ul class="bul"><li>요구사항과 완료 기준, 실기기 확인</li></ul></div><div><h3>AI</h3><ul class="bul"><li>구현과 테스트 작성 (커밋 62건 중 40건 공동 작성)</li></ul></div><div><h3>자동 검증</h3><ul class="bul"><li>타입 검사, 린트, 테스트, 빌드, E2E</li></ul></div></div></section><nav class="pn" aria-label="다른 프로젝트"><span>이전: <a href="../ai-idea/">두둥실랩</a></span><span>다음: <a href="../scroll-bible/">스크롤 성경</a></span></nav></div><aside class="side" aria-label="프로젝트 정보"><dl class="facts"><dt>상태</dt><dd>Google Play 출시</dd><dt>기술</dt><dd>React, Capacitor, Cloudflare Workers</dd><dt>근거</dt><dd>설계 문서를 확인하고 단위 테스트를 실행했습니다.</dd></dl><div class="links" style="margin:0"><a href="https://play.google.com/store/apps/details?id=com.whalebanana86.lottoif">Google Play</a></div><nav class="toc" aria-label="이 페이지 목차"><a href="#screen">화면</a><a href="#implementation">구현</a><a href="#validation">검증</a><a href="#limits">남은 한계</a><a href="#ai">사람과 AI의 역할</a></nav></aside></div></article>
+</main>
+<footer><div class="wrap">whalebanana86 · 프로젝트마다 근거 수준과 남은 한계를 함께 적었습니다.</div></footer>
+<script type="module" src="../../js/site.js"></script>
+</body>
+</html>

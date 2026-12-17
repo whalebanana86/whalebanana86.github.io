@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Spec Gate · whalebanana86</title>
+<meta name="description" content="사람이 기준을 정하고 AI가 구현과 검증을 맡도록 나누는 개발 규칙. 새 기능이 되더라도 기존 규칙이 깨지면 완료로 처리하지 않습니다.">
+<link rel="canonical" href="https://whalebanana86.github.io/projects/ai-spec-gate/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI Spec Gate · whalebanana86">
+<meta property="og:description" content="사람이 기준을 정하고 AI가 구현과 검증을 맡도록 나누는 개발 규칙. 새 기능이 되더라도 기존 규칙이 깨지면 완료로 처리하지 않습니다.">
+<meta property="og:url" content="https://whalebanana86.github.io/projects/ai-spec-gate/">
+<meta property="og:image" content="https://whalebanana86.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0e10">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%230d0e10' stroke='%23f0a93b' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/diagram.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="bar"><div class="wrap"><a class="who" href="../../">whalebanana86</a><nav aria-label="주 메뉴"><ul><li><a href="../../#featured">대표 프로젝트</a></li><li><a href="../../#decisions">기술적 결정</a></li><li><a href="../../#ai">AI 엔지니어링</a></li><li><a href="../../projects/">전체 19개</a></li></ul></nav></div></header>
+<main id="main" class="wrap">
+<article class="page c-ai"><p class="crumb"><a href="../../projects/?c=ai">AI 개발 · 검증</a> · 오픈소스</p><h1>AI Spec Gate</h1><p class="solved">새 기능이 되더라도 기존 규칙이 깨지면 완료로 처리하지 않습니다.</p><p class="sum">사람이 기준을 정하고 AI가 구현과 검증을 맡도록 나누는 개발 규칙</p><div class="cols"><div class="doc"><section id="implementation"><h2>구현</h2><dl class="kv"><dt>두 경로</dt><dd>오타 같은 작은 변경은 바로 고치고, 결제나 권한 변경은 명세와 승인을 먼저 거칩니다.</dd><dt>완료 기준</dt><dd>새로 만족할 기준(AC)과 깨지면 안 되는 규칙(INV)을 나눠 판정합니다.</dd><dt>명세 고정</dt><dd>승인한 명세의 해시를 남겨, 구현 중에 기준이 바뀌면 실패로 처리합니다.</dd><dt>권한 분리</dt><dd>계획 에이전트와 판정 에이전트에는 편집 도구를 주지 않습니다.</dd></dl></section><section id="limits"><h2>남은 한계</h2><ul class="bul"><li>기본 설정은 TypeScript 프로젝트용입니다.</li><li>도입 전후의 결함률을 비교한 자료는 없습니다.</li></ul></section><section id="ai"><h2>사람과 AI의 역할</h2><div class="split"><div><h3>사람</h3><ul class="bul"><li>원칙과 역할 분담</li><li>위험 경로의 기준</li></ul></div><div><h3>AI</h3><ul class="bul"><li>규칙 문서와 설치 스크립트 작성 (커밋 9건 중 8건 공동 작성)</li></ul></div><div><h3>자동 검증</h3><ul class="bul"><li>스크립트 문법 검사와 빈 저장소 설치 확인 절차</li></ul></div></div></section><nav class="pn" aria-label="다른 프로젝트"><span>이전: <a href="../subagent-harness/">검증 서브에이전트 하네스</a></span><span>다음: <a href="../nest-code-explorer/">nest-code-explorer</a></span></nav></div><aside class="side" aria-label="프로젝트 정보"><dl class="facts"><dt>기술</dt><dd>Shell, Claude Code</dd><dt>근거</dt><dd>공개 저장소의 규칙과 커밋 기록을 확인했습니다.</dd></dl><div class="links" style="margin:0"><a href="https://github.com/whalebanana86/ai-spec-gate">GitHub</a></div></aside></div></article>
+</main>
+<footer><div class="wrap">whalebanana86 · 프로젝트마다 근거 수준과 남은 한계를 함께 적었습니다.</div></footer>
+<script type="module" src="../../js/site.js"></script>
+</body>
+</html>

@@ -1,2 +1,7 @@
 .playwright-mcp/
 .DS_Store
+
+# 공개하지 않는 검토 자료 (GitHub Pages가 루트 파일을 그대로 공개하므로 제외)
+CONTENT_REQUIRED.md
+PORTFOLIO_REVIEW.md
+review/

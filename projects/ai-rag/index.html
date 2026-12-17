@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문서 기반 AI 검색 (RAG) · whalebanana86</title>
+<meta name="description" content="문서를 나눠 저장하고, 질문과 가까운 내용을 찾아 근거로 답하는 실험. 외부 AI와 DB를 바꿔 끼울 수 있게 나눠, 키 없이도 전체 흐름을 실행합니다.">
+<link rel="canonical" href="https://whalebanana86.github.io/projects/ai-rag/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="문서 기반 AI 검색 (RAG) · whalebanana86">
+<meta property="og:description" content="문서를 나눠 저장하고, 질문과 가까운 내용을 찾아 근거로 답하는 실험. 외부 AI와 DB를 바꿔 끼울 수 있게 나눠, 키 없이도 전체 흐름을 실행합니다.">
+<meta property="og:url" content="https://whalebanana86.github.io/projects/ai-rag/">
+<meta property="og:image" content="https://whalebanana86.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0e10">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%230d0e10' stroke='%23f0a93b' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/diagram.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="bar"><div class="wrap"><a class="who" href="../../">whalebanana86</a><nav aria-label="주 메뉴"><ul><li><a href="../../#featured">대표 프로젝트</a></li><li><a href="../../#decisions">기술적 결정</a></li><li><a href="../../#ai">AI 엔지니어링</a></li><li><a href="../../projects/">전체 19개</a></li></ul></nav></div></header>
+<main id="main" class="wrap">
+<article class="page c-labs"><p class="crumb"><a href="../../projects/?c=labs">기술 연구</a> · 기술 실험</p><h1>문서 기반 AI 검색 (RAG)</h1><p class="solved">외부 AI와 DB를 바꿔 끼울 수 있게 나눠, 키 없이도 전체 흐름을 실행합니다.</p><p class="sum">문서를 나눠 저장하고, 질문과 가까운 내용을 찾아 근거로 답하는 실험</p><div class="cols"><div class="doc"><section id="question"><h2>질문</h2><p>별도 벡터 DB 없이 PostgreSQL만으로 근거를 찾아 답할 수 있는가?</p></section><section id="setup"><h2>환경과 방법</h2><dl class="kv"><dt>환경</dt><dd>Docker Compose로 실행. pgvector와 Gemini 또는 OpenAI</dd><dt>방법</dt><dd>문서를 약 800자로 나눠 저장하고, 질문과 가까운 조각을 AI에 함께 보냅니다.</dd></dl></section><section id="findings"><h2>알게 된 것</h2><ul class="bul"><li>README에 남긴 질의 로그 1건에서 검색은 17ms, 답변 생성은 5,393ms였습니다. 느린 곳은 검색이 아니라 AI 호출이었습니다.</li><li>3,072차원 임베딩은 pgvector의 HNSW 인덱스 한도 2,000차원을 넘어 1,536차원을 썼습니다.</li></ul></section><section id="use"><h2>실무에 쓴다면</h2><p>문서가 적은 내부 도구에는 쓸 만합니다. 답변 품질 평가와 문서별 접근 권한이 먼저 필요합니다.</p></section><section id="limits"><h2>남은 한계</h2><ul class="bul"><li>답변과 질문은 외부 AI로 전송됩니다. 완전히 격리된 환경이 아닙니다.</li><li>답변 정확도를 평가하지 않았습니다.</li></ul></section><nav class="pn" aria-label="다른 프로젝트"><span>이전: <a href="../log-system/">로그 수집 · 집계 파이프라인</a></span><span></span></nav></div><aside class="side" aria-label="프로젝트 정보"><dl class="facts"><dt>기술</dt><dd>Java, Spring Boot, PostgreSQL, pgvector</dd><dt>근거</dt><dd>공개 소스와 README를 확인했습니다. 시간은 예시 로그 1건의 값입니다.</dd></dl><div class="links" style="margin:0"><a href="https://github.com/whalebanana86/ai-rag">GitHub</a></div><nav class="toc" aria-label="이 페이지 목차"><a href="#question">질문</a><a href="#setup">환경과 방법</a><a href="#findings">알게 된 것</a><a href="#use">실무에 쓴다면</a><a href="#limits">남은 한계</a></nav></aside></div></article>
+</main>
+<footer><div class="wrap">whalebanana86 · 프로젝트마다 근거 수준과 남은 한계를 함께 적었습니다.</div></footer>
+<script type="module" src="../../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nest-code-explorer · whalebanana86</title>
+<meta name="description" content="NestJS API의 실행 경로를 Controller부터 DB, 큐, 외부 API까지 따라가는 도구. 파일을 하나씩 열지 않고도 API 하나가 무엇을 건드리는지 볼 수 있습니다.">
+<link rel="canonical" href="https://whalebanana86.github.io/projects/nest-code-explorer/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="nest-code-explorer · whalebanana86">
+<meta property="og:description" content="NestJS API의 실행 경로를 Controller부터 DB, 큐, 외부 API까지 따라가는 도구. 파일을 하나씩 열지 않고도 API 하나가 무엇을 건드리는지 볼 수 있습니다.">
+<meta property="og:url" content="https://whalebanana86.github.io/projects/nest-code-explorer/">
+<meta property="og:image" content="https://whalebanana86.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0e10">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%230d0e10' stroke='%23f0a93b' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/diagram.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="bar"><div class="wrap"><a class="who" href="../../">whalebanana86</a><nav aria-label="주 메뉴"><ul><li><a href="../../#featured">대표 프로젝트</a></li><li><a href="../../#decisions">기술적 결정</a></li><li><a href="../../#ai">AI 엔지니어링</a></li><li><a href="../../projects/">전체 19개</a></li></ul></nav></div></header>
+<main id="main" class="wrap">
+<article class="page c-ai"><p class="crumb"><a href="../../projects/?c=ai">AI 개발 · 검증</a> · 오픈소스</p><h1>nest-code-explorer</h1><p class="solved">파일을 하나씩 열지 않고도 API 하나가 무엇을 건드리는지 볼 수 있습니다.</p><p class="sum">NestJS API의 실행 경로를 Controller부터 DB, 큐, 외부 API까지 따라가는 도구</p><div class="cols"><div class="doc"><section id="screen"><h2>화면</h2><figure class="shot"><img src="../../assets/img/explorer.webp" width="3600" height="1640" alt="주문 취소 API의 실행 경로 그래프" decoding="async"><figcaption>지어낸 예시 데이터로 찍은 화면</figcaption></figure></section><section id="implementation"><h2>구현</h2><dl class="kv"><dt>실행 방법</dt><dd>프로젝트 루트에서 npx 명령 하나로 엽니다. 앱 실행이나 DB 연결은 필요 없습니다.</dd><dt>큐 너머 추적</dt><dd>큐에 넣은 작업을 어느 Worker가 처리하는지까지 이어서 보여 줍니다.</dd><dt>검색</dt><dd>클래스 이름 외에 라우트, 테이블, 에러 코드로도 찾습니다.</dd></dl></section><section id="limits"><h2>남은 한계</h2><ul class="bul"><li>정적 분석이라 실행 중에 정해지는 경로는 놓칠 수 있습니다.</li></ul></section><section id="ai"><h2>사람과 AI의 역할</h2><div class="split"><div><h3>사람</h3><ul class="bul"><li>요구사항과 사용 화면 검토</li></ul></div><div><h3>AI</h3><ul class="bul"><li>구현 대부분 (커밋 21건 모두 공동 작성)</li></ul></div><div><h3>자동 검증</h3><ul class="bul"><li>예제 앱과 큐 예제의 분석 결과를 자동 테스트로 비교</li></ul></div></div></section><nav class="pn" aria-label="다른 프로젝트"><span>이전: <a href="../ai-spec-gate/">AI Spec Gate</a></span><span>다음: <a href="../work-tracking/">커밋 기반 작업 추적</a></span></nav></div><aside class="side" aria-label="프로젝트 정보"><dl class="facts"><dt>상태</dt><dd>npm 배포</dd><dt>기술</dt><dd>TypeScript, 정적 분석</dd><dt>근거</dt><dd>공개 소스와 npm 배포 기록을 확인했습니다.</dd></dl><div class="links" style="margin:0"><a href="https://github.com/whalebanana86/nest-code-explorer">GitHub</a><a href="https://www.npmjs.com/package/nest-code-explorer">npm</a></div></aside></div></article>
+</main>
+<footer><div class="wrap">whalebanana86 · 프로젝트마다 근거 수준과 남은 한계를 함께 적었습니다.</div></footer>
+<script type="module" src="../../js/site.js"></script>
+</body>
+</html>

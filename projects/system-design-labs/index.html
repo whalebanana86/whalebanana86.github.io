@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Design Labs · whalebanana86</title>
+<meta name="description" content="시스템 설계 주제 9개를 직접 실행해 보는 저장소. 그림으로만 설명하던 설계를 띄워 놓고 장애와 경합을 일으켜 확인했습니다.">
+<link rel="canonical" href="https://whalebanana86.github.io/projects/system-design-labs/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="System Design Labs · whalebanana86">
+<meta property="og:description" content="시스템 설계 주제 9개를 직접 실행해 보는 저장소. 그림으로만 설명하던 설계를 띄워 놓고 장애와 경합을 일으켜 확인했습니다.">
+<meta property="og:url" content="https://whalebanana86.github.io/projects/system-design-labs/">
+<meta property="og:image" content="https://whalebanana86.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0e10">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%230d0e10' stroke='%23f0a93b' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/diagram.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="bar"><div class="wrap"><a class="who" href="../../">whalebanana86</a><nav aria-label="주 메뉴"><ul><li><a href="../../#featured">대표 프로젝트</a></li><li><a href="../../#decisions">기술적 결정</a></li><li><a href="../../#ai">AI 엔지니어링</a></li><li><a href="../../projects/">전체 19개</a></li></ul></nav></div></header>
+<main id="main" class="wrap">
+<article class="page c-labs"><p class="crumb"><a href="../../projects/?c=labs">기술 연구</a> · 기술 실험</p><h1>System Design Labs</h1><p class="solved">그림으로만 설명하던 설계를 띄워 놓고 장애와 경합을 일으켜 확인했습니다.</p><p class="sum">시스템 설계 주제 9개를 직접 실행해 보는 저장소</p><div class="cols"><div class="doc"><section id="question"><h2>질문</h2><p>면접용 설계 답안은 실제로 실행해도 성립하는가?</p></section><section id="setup"><h2>환경과 방법</h2><dl class="kv"><dt>환경</dt><dd>주제마다 독립된 Docker Compose. NestJS 11, PostgreSQL 16, Redis 7</dd><dt>방법</dt><dd>URL 단축기, 뉴스 피드, 채팅, 동영상, 파일 저장소, 자동완성, 알림, 택시 배차, 결제를 각각 구현했습니다.</dd></dl></section><section id="findings"><h2>알게 된 것</h2><ul class="bul"><li>배차: 트랜잭션 안에서 다른 기사의 행까지 잠가 교착이 생겼습니다. 탈락한 기사의 상태 복구를 커밋 뒤로 옮겨 해결했습니다.</li><li>배차: 3명이 동시에 수락하는 실험을 세 번 반복했고, 매번 한 명만 배정됐습니다.</li><li>결제: 결제사 응답이 불명확하면 실패로 단정하지 않고 보류한 뒤, 정산 대조에서 확정해야 했습니다.</li><li>단축기: Redis를 꺼도 DB에서 읽어 이동이 계속되는 것을 응답 헤더로 확인했습니다.</li></ul></section><section id="use"><h2>실무에 쓴다면</h2><p>조건부 UPDATE와 유일 제약으로 중복을 막는 방식은 왠지의 거래 처리와 같은 원리입니다.</p></section><section id="limits"><h2>남은 한계</h2><ul class="bul"><li>로컬 환경의 학습용 구현입니다. 대규모 부하는 검증하지 않았습니다.</li></ul></section><nav class="pn" aria-label="다른 프로젝트"><span>이전: <a href="../ai-worklog/">이걸내가</a></span><span>다음: <a href="../log-system/">로그 수집 · 집계 파이프라인</a></span></nav></div><aside class="side" aria-label="프로젝트 정보"><dl class="facts"><dt>기술</dt><dd>NestJS, Prisma, PostgreSQL, Redis</dd><dt>근거</dt><dd>실험 결과는 README 기록입니다. 자동 테스트는 없습니다.</dd></dl><div class="links" style="margin:0"><a href="https://github.com/whalebanana86/system-design-labs">GitHub</a></div><nav class="toc" aria-label="이 페이지 목차"><a href="#question">질문</a><a href="#setup">환경과 방법</a><a href="#findings">알게 된 것</a><a href="#use">실무에 쓴다면</a><a href="#limits">남은 한계</a></nav></aside></div></article>
+</main>
+<footer><div class="wrap">whalebanana86 · 프로젝트마다 근거 수준과 남은 한계를 함께 적었습니다.</div></footer>
+<script type="module" src="../../js/site.js"></script>
+</body>
+</html>
